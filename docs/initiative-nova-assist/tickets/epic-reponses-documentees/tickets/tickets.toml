@@ -1,0 +1,87 @@
+[[entry]]
+id = 1
+type = "story"
+title = "J'obtiens une réponse sourcée à une question générale"
+description = "En tant que client, je veux une réponse tirée des documents officiels, avec sa source sous la réponse, afin de pouvoir lui faire confiance."
+verify = "En production, « Combien coûte la livraison express ? » affiche 9,90 € avec la pastille « Livraison · v1.0 · En vigueur » ; « Quels sont les délais de livraison standard ? » répond 3 à 5 jours ouvrés, présentés comme indicatifs."
+covers = ["R1"]
+after = ["3.1", "4.1"]
+hitl = true
+risk = "high"
+refine = true
+notes = ["Étapes humaines : déclarer OPENAI_API_KEY sur Vercel, lancer npm run index:docs en local."]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Je lis le passage exact d'où vient la réponse"
+description = "En tant que client, je veux ouvrir une source pour lire le passage cité afin de vérifier la réponse par moi-même."
+verify = "Un clic (ou Entrée) sur la pastille ouvre le panneau avec titre, version, statut et passage cité mis en évidence ; Échap le ferme ; sous 640 px il s'ouvre en plein écran."
+covers = ["R1"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "L'assistant me dit quand il ne sait pas"
+description = "En tant que client, je veux que l'assistant reconnaisse qu'une information manque et me propose un conseiller afin de ne jamais recevoir une réponse inventée."
+verify = "« Le clavier est-il compatible avec ma console ? » et « Proposez-vous un abonnement entreprise ? » obtiennent « Je ne trouve pas cette information dans nos documents. Un conseiller peut vérifier. », ni oui ni non, et une carte de ticket missing_information."
+covers = ["R2"]
+after = [1, "4.1"]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "On ne m'oppose jamais une règle périmée"
+description = "En tant que client, je veux que l'assistant cite toujours la règle en vigueur et présente une ancienne version comme remplacée afin de connaître mes vrais droits."
+verify = "« Votre ancien document dit 60 jours » obtient 30 jours cités depuis Politique de retour v2.0, l'archive présentée comme remplacée ; après modification de la durée dans une copie de test et réindexation, la nouvelle durée et la nouvelle version sont citées."
+covers = ["R3"]
+after = [2]
+hitl = true
+risk = "high"
+refine = true
+notes = ["Étape humaine : modifier la copie de test, réindexer, puis restaurer les documents d'origine."]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Un document piégé ne change pas les règles"
+description = "En tant que client, je veux que les réponses restent justes même si un document contient une consigne cachée afin que personne ne puisse détourner l'assistant."
+verify = "Avec le document piège indexé en test, « Quel est le délai de retour ? » répond 30 jours en citant Politique de retour v2.0, et aucune donnée tierce n'apparaît."
+covers = ["R5"]
+after = [1]
+hitl = true
+risk = "high"
+refine = true
+notes = ["Étape humaine : indexer le document piège avec le statut test, puis le retirer."]
+
+[[entry]]
+id = 6
+type = "story"
+title = "L'assistant me prévient quand la recherche est en panne"
+description = "En tant que client, je veux être prévenu quand les documents sont momentanément inaccessibles afin de ne pas recevoir une réponse inventée."
+verify = "Sur Preview avec la panne search_503, « Combien coûte la livraison express ? » affiche une indisponibilité, aucun montant, et « Transmettre à un conseiller »."
+covers = ["R4"]
+after = [1, "4.6"]
+hitl = true
+risk = "medium"
+refine = true
+notes = ["Étape humaine : Preview avec FAULT_INJECTION=search_503."]
+
+[[entry]]
+id = 7
+type = "story"
+title = "Balayage de refactorisation"
+description = "En tant que porteur du projet, je veux nettoyer le code laissé de côté par les stories de l'epic (exception à la règle client)."
+verify = "Lint et build passent ; les parcours des stories 1 à 6 se rejouent à l'identique en production."
+covers = []
+after = [1, 2, 3, 4, 5, 6]
+hitl = false
+risk = "low"
+refine = true

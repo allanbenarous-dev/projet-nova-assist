@@ -1,0 +1,37 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Je me connecte et j'arrive dans mon espace"
+description = "En tant que client, je veux me connecter avec mon e-mail et mon mot de passe afin d'accéder à mon espace sur l'application en ligne."
+verify = "Sur l'adresse de production, Léa (CLI-001) se connecte et voit Mon espace avec son nom affiché « Client Démo 01 » dans la barre supérieure ; un mauvais mot de passe affiche « E-mail ou mot de passe incorrect. »"
+covers = ["R1", "R2"]
+after = []
+hitl = true
+risk = "high"
+refine = true
+notes = ["Étapes humaines : appliquer les migrations 01 et 02 dans Supabase, créer le compte de Léa et le lier à CLI-001, créer le projet Vercel et y déclarer les variables publiques."]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Mon espace est fermé quand je ne suis pas connecté"
+description = "En tant que client, je veux que mon espace soit inaccessible sans session valide afin que personne ne voie mes informations à ma place."
+verify = "Déconnecté, l'adresse /mon-espace renvoie à /connexion sans aucune donnée ; après « Déconnexion » ou expiration de session, même résultat, avec « Votre session a expiré. Reconnectez-vous. » dans le second cas."
+covers = ["R1"]
+after = [1]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Mon compte n'affiche que le client auquel il est lié"
+description = "En tant que client, je veux que mon compte soit lié à ma seule fiche client, sans moyen d'en choisir une autre, afin de ne voir que ce qui me concerne."
+verify = "Connectés tour à tour, Léa (CLI-001) voit « Client Démo 01 » et Karim (CLI-003) « Client Démo 03 » ; un compte non lié voit « Votre compte n'est pas encore activé. Contactez le support. » et aucune donnée."
+covers = ["R2"]
+after = [2]
+hitl = true
+risk = "high"
+refine = true
+notes = ["Étape humaine : créer les comptes de démonstration des clients du kit et les lier dans client_accounts, plus un compte volontairement non lié."]

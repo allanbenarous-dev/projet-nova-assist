@@ -1,0 +1,56 @@
+# Epics de l'initiative NOVA ASSIST, dans l'ordre de construction (= ordre de priorité).
+
+[[epic]]
+id = 1
+slug = "epic-socle-acces"
+title = "Socle et accès sécurisé"
+description = "Un client se connecte sur l'application déployée, n'atteint son espace qu'avec une session valide et ne voit que le client auquel son compte est lié."
+covers = ["R1", "R2"]
+
+[[epic]]
+id = 2
+slug = "epic-mes-commandes"
+title = "Mes commandes"
+description = "Un client voit ses seules commandes et leur détail dans Mon espace ; une commande d'un tiers ou inexistante donne le même message."
+covers = ["R9", "R10"]
+after = [{ epic = 1, needs = "la session vérifiée côté serveur, le client Supabase serveur et l'écran Mon espace" }]
+
+[[epic]]
+id = 3
+slug = "epic-conversation-agent"
+title = "Conversation avec l'agent"
+description = "Un client converse avec l'agent, retrouve ses conversations, obtient l'état de ses commandes ; l'agent demande une précision, s'arrête à sa limite, signale une panne et refuse les consignes dangereuses."
+covers = ["R3", "R4", "R5", "R9", "R10", "R18", "R19"]
+after = [{ epic = 2, needs = "les fonctions de domaine listOrders et getOrder et le contrat d'erreur" }]
+
+[[epic]]
+id = 4
+slug = "epic-relais-ticket"
+title = "Relais par ticket"
+description = "Un client accepte la transmission de sa demande à un conseiller, retrouve son ticket dans Mon espace, et personne d'autre ne peut le lire."
+covers = ["R5", "R16", "R17", "R18"]
+after = [{ epic = 3, needs = "la boucle d'agent, le flux d'événements et la conversation enregistrée" }]
+
+[[epic]]
+id = 5
+slug = "epic-reponses-documentees"
+title = "Réponses documentées"
+description = "Un client obtient des réponses tirées des documents en vigueur, avec des sources qu'il peut ouvrir ; l'agent dit quand il ne sait pas et ignore archives et consignes piégées."
+covers = ["R6", "R7", "R8", "R18", "R19"]
+after = [{ epic = 3, needs = "la boucle d'agent et le flux d'événements" }, { epic = 4, needs = "la carte de ticket, pour la vérification par un conseiller" }]
+
+[[epic]]
+id = 6
+slug = "epic-retour-confirme"
+title = "Retour avec confirmation"
+description = "Un client voit le récapitulatif de son retour, le crée d'un seul clic, peut annuler, et n'obtient jamais de doublon ni de faux succès."
+covers = ["R11", "R12", "R13", "R14", "R15"]
+after = [{ epic = 4, needs = "la carte de ticket, pour les articles non admissibles" }, { epic = 5, needs = "la recherche documentaire, pour citer la politique de retour" }]
+
+[[epic]]
+id = 7
+slug = "epic-livraison-mvp"
+title = "Livraison du MVP"
+description = "La version déployée passe les 30 tests et les 5 contrôles critiques trois fois de suite, les données se réinitialisent et se restaurent, et la démonstration est enregistrée."
+covers = ["R20"]
+after = [{ epic = 6, needs = "toutes les fonctions du MVP en production" }]

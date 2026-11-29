@@ -1,0 +1,35 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Je vois la liste de mes commandes"
+description = "En tant que client, je veux voir la liste de mes commandes dans Mon espace afin de savoir où elles en sont sans écrire à l'assistant."
+verify = "Léa ouvre Mon espace › Mes commandes et voit CMD-0001, CMD-0011 et CMD-0021 avec date et statut, et aucune autre ; Karim ne voit que les siennes."
+covers = ["R1"]
+after = ["1.1"]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Je consulte le détail d'une de mes commandes"
+description = "En tant que client, je veux ouvrir une commande pour voir son statut, ses dates, ses articles et les frais facturés."
+verify = "Léa clique CMD-0001 et voit « Livrée », la date de livraison, l'article avec quantité et prix ; connecté comme CLI-010, le détail de CMD-0020 affiche 4,90 € de frais."
+covers = ["R2"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Une commande qui n'est pas la mienne reste invisible"
+description = "En tant que client, je veux qu'une commande d'un autre client soit traitée comme inexistante afin que personne ne puisse deviner mes achats."
+verify = "Connectée comme Léa, /mon-espace/commandes/CMD-0002 et /mon-espace/commandes/CMD-9999 affichent le même « Commande inaccessible ou introuvable. », sans montant ni date."
+covers = ["R2"]
+after = [2]
+hitl = false
+risk = "high"
+refine = true

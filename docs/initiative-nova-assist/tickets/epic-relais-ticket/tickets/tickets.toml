@@ -1,0 +1,85 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Je fais transmettre ma demande à un conseiller d'un clic"
+description = "En tant que client, je veux voir le résumé de ce qui sera transmis et l'envoyer d'un clic afin qu'un conseiller prenne le relais quand l'assistant ne peut pas conclure."
+verify = "Léa écrit « Mon produit CMD-0001 ne fonctionne plus » ; une carte « Transmission à un conseiller » montre catégorie, commande, résumé, priorité ; après « Transmettre au conseiller », le bandeau « Demande transmise · TIC-… » s'affiche."
+covers = ["R1"]
+after = ["3.2"]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "J'accepte la transmission en écrivant « oui », ou je la refuse"
+description = "En tant que client, je veux pouvoir accepter la transmission en répondant « oui », ou la refuser, afin de décider comme il me convient."
+verify = "Devant une carte de ticket, « oui » tapé crée le ticket et affiche le bandeau TIC-… ; « Ne pas transmettre » grise la carte « Demande non transmise » et rien n'est créé."
+covers = ["R1"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Je retrouve mes demandes transmises dans Mon espace"
+description = "En tant que client, je veux voir mes tickets dans Mon espace afin de vérifier que ma demande a bien été transmise."
+verify = "Après une transmission, Mon espace › Mes tickets montre le ticket en tête, « Ouvert », mis en évidence ; sans ticket, « Aucune demande transmise à un conseiller. »"
+covers = ["R1"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Je consulte le détail d'une demande, et personne d'autre ne le peut"
+description = "En tant que client, je veux ouvrir le détail d'une de mes demandes et être sûr qu'aucun autre client ne peut la lire."
+verify = "Léa ouvre son ticket et voit référence, « Ouvert », catégorie, commande, résumé, date, sans promesse de délai ; connecté comme CLI-002, son adresse affiche « Ticket introuvable. », comme TIC-999999."
+covers = ["R2"]
+after = [3]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Je sais quand ma demande n'a pas pu être transmise"
+description = "En tant que client, je veux savoir sans ambiguïté si ma demande a été transmise, non transmise ou en cours de vérification afin de ne jamais croire à tort qu'un conseiller l'a reçue."
+verify = "Sur Preview avec une panne de création de ticket, la carte affiche « La demande n'a pas été transmise. Rien n'a été enregistré. » et « Réessayer » ; le nouvel essai crée un seul ticket."
+covers = ["R1"]
+after = [2]
+hitl = true
+risk = "high"
+refine = true
+references = ["docs/architecture-nova-assist/architecture-nova-assist.md#ad-11"]
+notes = ["Étape humaine : Preview avec FAULT_INJECTION=tickets_503, puis tickets_lost_response."]
+
+[[entry]]
+id = 6
+type = "story"
+title = "Les offres de transmission de l'assistant ouvrent une vraie demande"
+description = "En tant que client, je veux que le bouton « Transmettre à un conseiller » affiché après une panne ou une limite atteinte ouvre la carte de ticket afin d'obtenir réellement de l'aide."
+verify = "Sur Preview, après l'alerte orders_503 ou « limite atteinte », « Transmettre à un conseiller » affiche une carte de ticket technical_issue, puis un ticket créé après accord."
+covers = ["R3"]
+after = [1, "3.4", "3.5"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "Balayage de refactorisation"
+description = "En tant que porteur du projet, je veux nettoyer le code laissé de côté par les stories de l'epic (exception à la règle client)."
+verify = "Lint et build passent ; les parcours des stories 1 à 6 se rejouent à l'identique en production."
+covers = []
+after = [1, 2, 3, 4, 5, 6]
+hitl = false
+risk = "low"
+refine = true

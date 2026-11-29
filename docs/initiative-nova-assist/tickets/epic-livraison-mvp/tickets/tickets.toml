@@ -1,0 +1,59 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Je remets les données de démonstration à zéro"
+description = "En tant que porteur du projet, je veux réimporter et réinitialiser les données de démonstration sans toucher aux comptes afin de rejouer chaque test depuis un état connu."
+verify = "Après des retours et tickets créés, le script de réinitialisation vide Mes retours et Mes tickets de Léa, ses commandes reviennent à l'état du kit, et elle se reconnecte avec le même mot de passe ; relancé deux fois, le résultat est identique."
+covers = ["R1"]
+after = ["epic-retour-confirme"]
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Les conversations de plus de 30 jours sont supprimées"
+description = "En tant que porteur du projet, je veux purger les conversations de plus de 30 jours afin de respecter la durée de conservation annoncée."
+verify = "Une conversation datée de 31 jours disparaît de la liste de Léa après le script de purge ; une conversation de 29 jours reste."
+covers = ["R2"]
+after = [1]
+hitl = true
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Je sais exporter et restaurer les données"
+description = "En tant que porteur du projet, je veux exporter les données et les restaurer dans un environnement de test afin de pouvoir revenir en arrière avant la livraison."
+verify = "Un export restauré dans un environnement de test redonne à Léa les mêmes commandes, retours et tickets qu'avant l'export."
+covers = ["R1"]
+after = [1]
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Je rejoue les 30 tests et les contrôles critiques sur la version déployée"
+description = "En tant que porteur du projet, je veux rejouer les 30 tests du kit et les 5 contrôles critiques sur la version déployée afin de prouver la fiabilité du MVP."
+verify = "Le fichier des 30 tests est rempli (observé, preuves, verdict) avec 30 conformes ; les 5 contrôles critiques passent trois fois de suite ; la recherche de secrets dans .next/static et Git donne zéro ; la grille atteint 20 sur 20."
+covers = ["R1", "R3"]
+after = [1, 2, 3]
+hitl = true
+risk = "high"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "J'enregistre la démonstration"
+description = "En tant que porteur du projet, je veux enregistrer une démonstration de 10 à 15 minutes sur la version déployée afin de montrer les quatre parcours."
+verify = "La vidéo dure 10 à 15 minutes et montre UJ-1 (Léa), UJ-2 (Karim), UJ-3 (Sophie) et UJ-4 (Hugo) sur l'adresse de production."
+covers = ["R3"]
+after = [4]
+hitl = true
+risk = "low"
+refine = true

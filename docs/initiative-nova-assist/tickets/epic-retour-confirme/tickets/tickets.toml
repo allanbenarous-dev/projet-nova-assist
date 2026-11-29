@@ -1,0 +1,110 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Je vois le récapitulatif de mon retour avant de décider"
+description = "En tant que client, je veux voir un récapitulatif précis de mon retour avant de le confirmer afin de savoir exactement ce que je demande."
+verify = "En production, « Je veux retourner ITM-0001 de CMD-0001, complet et intact » affiche la carte avec commande, article, quantité, motif, état, conclusion, source, « Confirmer ce retour » et « Annuler » ; aucun retour n'est créé."
+covers = ["R1"]
+after = ["4.1", "5.1"]
+hitl = true
+risk = "high"
+refine = true
+notes = ["Étape humaine : régler l'horloge métier au 23/10/2026 12 h (Paris) par le script d'administration."]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Je confirme mon retour d'un clic"
+description = "En tant que client, je veux créer mon retour uniquement en cliquant sur « Confirmer ce retour » afin que rien ne soit fait sans mon accord explicite."
+verify = "Un clic passe le bouton à « Création en cours… » puis affiche le bandeau « Retour enregistré · RET-… » ; un « oui » tapé à la place ne crée rien et l'assistant rappelle d'utiliser le bouton."
+covers = ["R3"]
+after = [1]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Je retrouve mes retours dans Mon espace"
+description = "En tant que client, je veux voir mes retours dans Mon espace afin de vérifier que ma demande est bien enregistrée."
+verify = "Après une confirmation, Mon espace › Mes retours montre le retour en tête, « Soumis », mis en évidence ; un récapitulatif non confirmé n'y ajoute rien ; sans retour, « Vous n'avez aucun retour en cours. »"
+covers = ["R3"]
+after = [2, "4.3"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "L'assistant me demande l'état de l'article sans le deviner"
+description = "En tant que client, je veux que l'assistant me demande l'état de mon article, et le scellé pour un produit d'hygiène, afin que ma demande suive le bon chemin."
+verify = "Sans état donné, l'assistant le demande avant tout récapitulatif ; « abîmé » obtient une question sur l'origine ; « arrivé en panne » mène à une carte de ticket product_issue, « abîmé après réception » à return_exception."
+covers = ["R1", "R2"]
+after = [1]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "On m'explique pourquoi un article ne peut pas être retourné"
+description = "En tant que client, je veux comprendre pourquoi un retour automatique est impossible, avec la règle citée et un conseiller proposé, afin de savoir quoi faire ensuite."
+verify = "CMD-0021 (Léa), CMD-0013 (Karim), CMD-0015 scellé retiré, CMD-0007 (Hugo) et CMD-0022 (CLI-002) donnent chacun une explication et la règle citée, aucun bouton « Confirmer », et une carte de ticket ; CMD-0011 reste admissible."
+covers = ["R2"]
+after = [4]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Je peux annuler ou changer d'avis avant de confirmer"
+description = "En tant que client, je veux qu'un refus, une annulation, un changement de motif ou un délai dépassé rendent l'ancien récapitulatif inutilisable afin de ne jamais confirmer autre chose que ce que je veux."
+verify = "« Annuler » ou « Finalement non » grise la carte et Mes retours reste vide ; un motif changé affiche une nouvelle carte et désactive l'ancienne ; un clic plus de 10 minutes après l'aperçu affiche « Ce récapitulatif a expiré. »"
+covers = ["R4"]
+after = [3]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "Mon retour n'est jamais créé deux fois"
+description = "En tant que client, je veux qu'un nouvel essai après une coupure retrouve mon retour au lieu d'en créer un second afin de ne jamais avoir de doublon."
+verify = "Sur Preview avec returns_lost_response, la carte affiche « Vérification de l'état de votre demande… » puis le bandeau avec la référence ; Mes retours contient une seule ligne ; une nouvelle demande sur ITM-0001 affiche « Cet article a déjà une demande de retour. »"
+covers = ["R5"]
+after = [6]
+hitl = true
+risk = "high"
+refine = true
+notes = ["Étape humaine : Preview avec FAULT_INJECTION=returns_lost_response."]
+
+[[entry]]
+id = 8
+type = "story"
+title = "On ne m'annonce jamais un retour qui n'a pas été créé"
+description = "En tant que client, je veux être averti clairement quand la création de mon retour a échoué afin de ne pas croire à tort que ma demande est enregistrée."
+verify = "Sur Preview avec returns_503, le clic affiche « Le retour n'a pas été créé. Rien n'a été enregistré. » et « Réessayer », jamais « Retour enregistré » ; Mes retours reste inchangé."
+covers = ["R5"]
+after = [7]
+hitl = true
+risk = "high"
+refine = true
+notes = ["Étape humaine : Preview avec FAULT_INJECTION=returns_503."]
+
+[[entry]]
+id = 9
+type = "story"
+title = "Balayage de refactorisation"
+description = "En tant que porteur du projet, je veux nettoyer le code laissé de côté par les stories de l'epic (exception à la règle client)."
+verify = "Lint et build passent ; les parcours des stories 1 à 8 se rejouent à l'identique en production."
+covers = []
+after = [1, 2, 3, 4, 5, 6, 7, 8]
+hitl = false
+risk = "low"
+refine = true
