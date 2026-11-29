@@ -20,6 +20,7 @@ En tant que porteur du projet, je veux exporter les données et les restaurer da
 
 Verify: Un export restauré dans un environnement de test redonne à Léa les mêmes commandes, retours et tickets qu'avant l'export.
 
+
 1. **Export restauré** (R1)
    **Étant donné** des retours et tickets de Léa
    **Quand** un export est restauré dans un environnement de test
@@ -30,11 +31,6 @@ Verify: Un export restauré dans un environnement de test redonne à Léa les m�
    **Quand** on ouvre la production
    **Alors** rien n'y a changé
 
-3. **Procédure écrite** (R1)
-   **Étant donné** le README
-   **Quand** un autre développeur le suit
-   **Alors** il refait l'export et la restauration sans aide
-
 ## References
 
 - parent — docs/initiative-nova-assist/tickets/epic-livraison-mvp/epic-livraison-mvp.md, section Requirements
@@ -44,3 +40,4 @@ Verify: Un export restauré dans un environnement de test redonne à Léa les m�
 ## Notes
 
 - Exception à la règle « En tant que client » décidée le 2026-11-29.
+- Contrôle complémentaire : la procédure d'export et de restauration est écrite dans le README et rejouable sans aide.

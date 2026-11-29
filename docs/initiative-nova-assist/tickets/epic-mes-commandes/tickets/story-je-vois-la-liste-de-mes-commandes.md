@@ -20,6 +20,7 @@ En tant que client, je veux voir la liste de mes commandes dans Mon espace afin 
 
 Verify: Léa ouvre Mon espace › Mes commandes et voit CMD-0001, CMD-0011 et CMD-0021 avec date et statut, et aucune autre ; Karim ne voit que les siennes.
 
+
 1. **Mes seules commandes** (R1)
    **Étant donné** Léa (CLI-001) connectée
    **Quand** elle ouvre Mon espace › Mes commandes
@@ -38,8 +39,8 @@ Verify: Léa ouvre Mon espace › Mes commandes et voit CMD-0001, CMD-0011 et CM
    **Et** « Mis à jour à … » n'apparaît qu'après le chargement et « Actualiser » recharge la liste
 
 4. **Échec de chargement** (R1)
-   **Étant donné** une lecture qui échoue
-   **Quand** l'onglet s'ouvre
+   **Étant donné** une Preview en APP_ENV=test avec la panne orders_503
+   **Quand** Léa ouvre Mes commandes
    **Alors** « Impossible de charger vos commandes pour le moment. » et « Réessayer » s'affichent
    **Et** aucune ancienne liste n'est présentée comme à jour
 

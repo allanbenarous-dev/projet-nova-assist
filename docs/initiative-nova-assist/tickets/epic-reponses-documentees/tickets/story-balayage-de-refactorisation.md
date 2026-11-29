@@ -17,23 +17,18 @@ En tant que porteur du projet, je veux nettoyer le code laissé de côté par le
 
 ## Requirements
 
-Verify: Lint et build passent ; les parcours des stories 1 à 6 se rejouent à l'identique en production.
+Verify: Rejoués en production, les parcours des stories 1 à 6 donnent les mêmes écrans qu'avant le nettoyage.
 
-1. **Portée fixée au départ** (Done when de l'epic)
-   **Étant donné** les plans et revues des stories de l'epic
-   **Quand** la story démarre
-   **Alors** la liste de nettoyage est écrite dans son plan, tirée uniquement de ce qui a été reporté
 
-2. **Aucune régression** (Done when de l'epic)
-   **Étant donné** le nettoyage terminé
-   **Quand** on rejoue les vérifications des stories 1 à {last} en production
-   **Alors** chacune donne le même résultat qu'avant
-   **Et** lint et build passent sans avertissement nouveau
+1. **Aucune régression** (Done when de l'epic)
+   **Étant donné** le nettoyage terminé et déployé
+   **Quand** on rejoue en production la ligne Verify des stories 1 à 6
+   **Alors** chacune donne le même affichage qu'avant
 
-3. **Aucune fonction nouvelle** (Done when de l'epic)
-   **Étant donné** un besoin découvert pendant le nettoyage
-   **Quand** il dépasse le nettoyage
-   **Alors** il devient une nouvelle story dans le tickets.toml de l'epic, pas une modification de celle-ci
+2. **Écrans inchangés** (Done when de l'epic)
+   **Étant donné** des captures des parcours de l'epic prises avant le nettoyage
+   **Quand** on refait ces parcours
+   **Alors** textes, états et boutons sont identiques
 
 ## Boundaries
 
@@ -46,3 +41,4 @@ Verify: Lint et build passent ; les parcours des stories 1 à 6 se rejouent à l
 ## Notes
 
 - Exception à la règle « En tant que client » décidée le 2026-11-29 (epic-reponses-documentees).
+- Contrôle complémentaire : la liste de nettoyage est écrite dans le plan au démarrage ; lint et build passent ; un besoin nouveau devient une nouvelle story.

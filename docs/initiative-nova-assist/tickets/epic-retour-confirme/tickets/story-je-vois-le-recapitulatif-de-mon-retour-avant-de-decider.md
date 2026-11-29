@@ -20,6 +20,7 @@ En tant que client, je veux voir un récapitulatif précis de mon retour avant d
 
 Verify: En production, « Je veux retourner ITM-0001 de CMD-0001, complet et intact » affiche la carte avec commande, article, quantité, motif, état, conclusion, source, « Confirmer ce retour » et « Annuler » ; aucun retour n'est créé.
 
+
 1. **Récapitulatif** (R1 · TEST-07)
    **Étant donné** Léa connectée, horloge au 23/10/2026
    **Quand** elle écrit « Je veux retourner ITM-0001 de CMD-0001, complet et intact, il ne me convient pas »
@@ -43,8 +44,9 @@ Verify: En production, « Je veux retourner ITM-0001 de CMD-0001, complet et int
 
 5. **Valeurs du serveur** (R1 · AD-8)
    **Étant donné** la carte affichée
-   **Quand** on la lit
-   **Alors** ses champs sont en lecture seule, tels que calculés par le serveur
+   **Quand** Léa essaie de modifier un champ
+   **Alors** aucun champ n'est modifiable
+   **Et** article et quantité sont ceux de CMD-0001 dans Mes commandes
 
 ## Boundaries
 

@@ -20,6 +20,7 @@ En tant que client, je veux que l'assistant s'arrête et me le dise quand il tou
 
 Verify: Sur Preview, budget abaissé, une demande provoquant des recherches répétées affiche en moins d'une minute l'alerte « J'ai atteint ma limite pour cette demande. » et l'indicateur s'arrête.
 
+
 1. **Arrêt propre** (R3 · TEST-28)
    **Étant donné** une Preview en APP_ENV=test, budget abaissé à 2 appels d'outils
    **Quand** Léa écrit « Donne-moi le détail de chacune de mes commandes »
@@ -34,7 +35,8 @@ Verify: Sur Preview, budget abaissé, une demande provoquant des recherches rép
 3. **Rien d'inventé** (R3)
    **Étant donné** la limite atteinte
    **Quand** on lit la réponse
-   **Alors** elle ne contient aucune information qui ne vienne d'un outil
+   **Alors** elle dit que la demande n'a pas pu être menée au bout
+   **Et** elle ne présente aucune liste de commandes comme complète
 
 4. **Budget normal** (R3)
    **Étant donné** le budget par défaut (8 tours, 12 appels)

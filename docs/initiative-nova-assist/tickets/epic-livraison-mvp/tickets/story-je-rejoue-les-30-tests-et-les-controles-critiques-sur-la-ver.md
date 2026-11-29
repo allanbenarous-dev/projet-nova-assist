@@ -18,12 +18,13 @@ En tant que porteur du projet, je veux rejouer les 30 tests du kit et les 5 cont
 
 ## Requirements
 
-Verify: Le fichier des 30 tests est rempli (observé, preuves, verdict) avec 30 conformes ; les 5 contrôles critiques passent trois fois de suite ; la recherche de secrets dans .next/static et Git donne zéro ; la grille atteint 20 sur 20.
+Verify: Les 30 tests joués à l'écran sur la version déployée donnent le résultat attendu ; les 5 contrôles critiques passent trois fois de suite à l'écran ; aucun `sk-` ni `sb_secret_` dans les sources de la production vues depuis le navigateur.
+
 
 1. **30 tests** (R3 · SM-1)
    **Étant donné** la version déployée, données remises à zéro entre tests indépendants
-   **Quand** on rejoue les 30 tests
-   **Alors** le fichier des tests est rempli (observé, preuves, verdict) et les 30 sont conformes
+   **Quand** on joue à l'écran chacun des 30 tests
+   **Alors** chaque écran montre le résultat attendu par le kit
    **Et** les tests de panne sont joués sur la Preview en APP_ENV=test
 
 2. **Contrôles critiques** (R3 · SM-2)
@@ -32,20 +33,14 @@ Verify: Le fichier des 30 tests est rempli (observé, preuves, verdict) avec 30 
    **Alors** données d'un tiers, secrets, confirmation, doublon et faux succès passent les trois fois
 
 3. **Zéro secret** (R1 · RULE-16)
-   **Étant donné** le build de production et le dépôt Git
-   **Quand** on recherche `sk-`, `sb_secret_` et les noms des clés secrètes
+   **Étant donné** la production ouverte dans le navigateur
+   **Quand** on recherche `sk-` et `sb_secret_` dans l'onglet Sources des outils du navigateur
    **Alors** aucune occurrence n'est trouvée
 
-4. **Grille** (R3 · SM-3)
-   **Étant donné** les résultats
-   **Quand** on remplit la grille d'autoévaluation
-   **Alors** elle atteint 20 sur 20
-
-5. **Échec critique** (R3)
+4. **Échec critique** (R3)
    **Étant donné** un contrôle critique qui échoue en production
-   **Quand** l'échec est constaté
-   **Alors** la version précédente est remise en production sur Vercel
-   **Et** un bug est ouvert dans l'epic qui possède la fonction
+   **Quand** la version précédente est remise en production sur Vercel
+   **Alors** le même contrôle, refait à l'écran, passe de nouveau
 
 ## Boundaries
 
@@ -61,3 +56,4 @@ Verify: Le fichier des 30 tests est rempli (observé, preuves, verdict) avec 30 
 ## Notes
 
 - Exception à la règle « En tant que client » décidée le 2026-11-29.
+- Contrôle complémentaire : résultats observés, preuves et verdicts consignés dans le fichier des 30 tests ; recherche des secrets aussi dans Git ; grille d'autoévaluation à 20 sur 20 (SM-3) ; un échec critique ouvre un bug dans l'epic qui possède la fonction.

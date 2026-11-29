@@ -20,6 +20,7 @@ En tant que client, je veux savoir sans ambiguïté si ma demande a été transm
 
 Verify: Sur Preview avec une panne de création de ticket, la carte affiche « La demande n'a pas été transmise. Rien n'a été enregistré. » et « Réessayer » ; le nouvel essai crée un seul ticket.
 
+
 1. **Échec confirmé** (R1)
    **Étant donné** une Preview en APP_ENV=test avec la panne tickets_503
    **Quand** Léa clique « Transmettre au conseiller »
@@ -29,7 +30,8 @@ Verify: Sur Preview avec une panne de création de ticket, la carte affiche « L
 2. **Nouvel essai** (R1 · RULE-9)
    **Étant donné** la panne levée
    **Quand** Léa clique « Réessayer »
-   **Alors** un seul ticket est créé, avec la même clé d'idempotence que le premier essai
+   **Alors** le bandeau « Demande transmise · TIC-… » s'affiche
+   **Et** Mes tickets contient une seule ligne pour cette demande
 
 3. **Réponse perdue** (R1)
    **Étant donné** la panne tickets_lost_response
@@ -51,3 +53,4 @@ Verify: Sur Preview avec une panne de création de ticket, la carte affiche « L
 
 - Étape humaine : Preview avec FAULT_INJECTION=tickets_503, puis tickets_lost_response.
 - Decision: 2026-11-29 — pannes tickets_503 et tickets_lost_response ajoutées à AD-11 ; la spine est à mettre à jour avant cette story.
+- Contrôle complémentaire : le nouvel essai réutilise la clé d'idempotence du premier (AD-4).

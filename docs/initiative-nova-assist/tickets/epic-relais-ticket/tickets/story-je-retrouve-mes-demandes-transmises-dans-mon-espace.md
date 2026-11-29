@@ -20,6 +20,7 @@ En tant que client, je veux voir mes tickets dans Mon espace afin de vérifier q
 
 Verify: Après une transmission, Mon espace › Mes tickets montre le ticket en tête, « Ouvert », mis en évidence ; sans ticket, « Aucune demande transmise à un conseiller. »
 
+
 1. **Ticket en tête** (R1)
    **Étant donné** un ticket qui vient d'être créé
    **Quand** Léa ouvre Mon espace › Mes tickets
@@ -37,9 +38,15 @@ Verify: Après une transmission, Mon espace › Mes tickets montre le ticket en 
    **Alors** il voit « Aucune demande transmise à un conseiller. »
 
 4. **Échec de chargement** (R1)
-   **Étant donné** une lecture qui échoue
-   **Quand** l'onglet s'ouvre
+   **Étant donné** Mes tickets affiché, puis le réseau coupé (mode hors ligne des outils du navigateur)
+   **Quand** Léa clique « Actualiser »
    **Alors** « Impossible de charger vos tickets pour le moment. » et « Réessayer » s'affichent
+   **Et** l'ancienne liste n'est pas présentée comme à jour
+
+5. **Isolation** (R1 · FR-2)
+   **Étant donné** un ticket créé par Léa
+   **Quand** Karim (CLI-003) ouvre Mes tickets
+   **Alors** le ticket de Léa n'apparaît pas
 
 ## Boundaries
 

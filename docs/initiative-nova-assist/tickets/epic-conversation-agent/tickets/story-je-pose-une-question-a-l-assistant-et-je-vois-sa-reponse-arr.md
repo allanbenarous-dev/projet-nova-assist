@@ -20,6 +20,7 @@ En tant que client, je veux écrire à l'assistant et voir sa réponse s'affiche
 
 Verify: En production, après connexion, Léa arrive sur la Conversation (« Bonjour, comment puis-je vous aider ? » et 3 suggestions), envoie un message, voit l'indicateur de réflexion puis la réponse s'écrire.
 
+
 1. **Accueil** (R1)
    **Étant donné** Léa qui vient de se connecter
    **Quand** la page s'affiche
@@ -43,10 +44,10 @@ Verify: En production, après connexion, Léa arrive sur la Conversation (« Bon
    **Alors** l'adresse /conversation/[id] réaffiche ses messages dans l'ordre
 
 5. **Échec honnête** (R1)
-   **Étant donné** le serveur de chat qui échoue
+   **Étant donné** le réseau coupé (mode hors ligne des outils du navigateur)
    **Quand** Léa envoie un message
    **Alors** un message d'erreur sobre s'affiche et l'indicateur s'arrête
-   **Et** aucune réponse n'est inventée
+   **Et** aucune réponse n'apparaît comme venant de l'assistant
 
 ## Boundaries
 

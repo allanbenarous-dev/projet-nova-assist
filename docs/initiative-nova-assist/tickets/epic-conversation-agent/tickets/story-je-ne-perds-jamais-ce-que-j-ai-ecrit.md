@@ -20,6 +20,7 @@ En tant que client, je veux que mon message soit conservé en cas d'erreur ou de
 
 Verify: Un envoi échoué laisse le texte en place avec « Renvoyer » ; après une session expirée puis reconnexion, le texte en cours est restitué ; au-delà de 1 800 caractères un compteur apparaît, et 2 000 est le maximum.
 
+
 1. **Clavier** (R1)
    **Étant donné** la zone de saisie
    **Quand** Léa appuie sur Entrée, puis sur Maj + Entrée
@@ -33,10 +34,10 @@ Verify: Un envoi échoué laisse le texte en place avec « Renvoyer » ; après 
    **Et** la saisie s'arrête à 2 000 caractères
 
 3. **Envoi échoué** (R1)
-   **Étant donné** un envoi qui échoue
-   **Quand** l'erreur s'affiche
+   **Étant donné** le réseau coupé (mode hors ligne des outils du navigateur)
+   **Quand** Léa envoie un message
    **Alors** le texte reste dans la zone de saisie avec « Renvoyer »
-   **Et** « Renvoyer » envoie le même message une seule fois
+   **Et** réseau rétabli, « Renvoyer » fait apparaître le message une seule fois dans le fil
 
 4. **Session expirée** (R1)
    **Étant donné** un texte en cours de saisie

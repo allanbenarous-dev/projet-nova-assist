@@ -20,6 +20,7 @@ En tant que porteur du projet, je veux réimporter et réinitialiser les donnée
 
 Verify: Après des retours et tickets créés, le script de réinitialisation vide Mes retours et Mes tickets de Léa, ses commandes reviennent à l'état du kit, et elle se reconnecte avec le même mot de passe ; relancé deux fois, le résultat est identique.
 
+
 1. **Remise à zéro** (R1)
    **Étant donné** des retours, tickets et conversations créés par Léa
    **Quand** le script de réinitialisation est lancé en local
@@ -32,14 +33,14 @@ Verify: Après des retours et tickets créés, le script de réinitialisation vi
    **Alors** son mot de passe fonctionne et elle voit « Client Démo 01 »
 
 3. **Relançable** (R1)
-   **Étant donné** le script déjà lancé
-   **Quand** on le relance
-   **Alors** il se termine sans erreur et l'état est identique
+   **Étant donné** le script déjà lancé une fois
+   **Quand** on le relance, puis Léa ouvre Mon espace
+   **Alors** elle voit exactement le même état qu'après le premier lancement
 
 4. **Import relançable** (R1)
    **Étant donné** les données du kit déjà importées
-   **Quand** on relance l'import
-   **Alors** aucune commande n'est en double
+   **Quand** on relance l'import, puis Léa ouvre Mes commandes
+   **Alors** elle voit toujours exactement CMD-0001, CMD-0011 et CMD-0021
 
 5. **Horloge** (R1 · RULE-12)
    **Étant donné** la remise à zéro terminée

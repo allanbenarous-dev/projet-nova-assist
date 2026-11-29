@@ -20,6 +20,7 @@ En tant que client, je veux ouvrir une source pour lire le passage cité afin de
 
 Verify: Un clic (ou Entrée) sur la pastille ouvre le panneau avec titre, version, statut et passage cité mis en évidence ; Échap le ferme ; sous 640 px il s'ouvre en plein écran.
 
+
 1. **Ouvrir le passage** (R1)
    **Étant donné** une réponse avec une pastille
    **Quand** Sophie clique la pastille ou la sélectionne au clavier et appuie sur Entrée
@@ -36,10 +37,10 @@ Verify: Un clic (ou Entrée) sur la pastille ouvre le panneau avec titre, versio
    **Alors** le panneau s'ouvre en plein écran
 
 4. **Chargement et erreur** (R1)
-   **Étant donné** un passage qui se charge, puis un passage indisponible
-   **Quand** le panneau s'ouvre
+   **Étant donné** un réseau ralenti, puis le réseau coupé (mode hors ligne des outils du navigateur)
+   **Quand** Sophie ouvre une pastille
    **Alors** un squelette de 3 lignes précède le passage
-   **Et** en cas d'échec : « Ce passage n'est pas disponible pour le moment. » et « Réessayer », la réponse restant affichée
+   **Et** hors ligne : « Ce passage n'est pas disponible pour le moment. » et « Réessayer », la réponse restant affichée
 
 ## Boundaries
 

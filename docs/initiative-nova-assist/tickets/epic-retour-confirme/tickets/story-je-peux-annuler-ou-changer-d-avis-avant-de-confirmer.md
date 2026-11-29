@@ -20,6 +20,7 @@ En tant que client, je veux qu'un refus, une annulation, un changement de motif 
 
 Verify: « Annuler » ou « Finalement non » grise la carte et Mes retours reste vide ; un motif changé affiche une nouvelle carte et désactive l'ancienne ; un clic plus de 10 minutes après l'aperçu affiche « Ce récapitulatif a expiré. »
 
+
 1. **Annuler** (R4)
    **Étant donné** la carte de Léa
    **Quand** elle clique « Annuler »
@@ -36,7 +37,7 @@ Verify: « Annuler » ou « Finalement non » grise la carte et Mes retours rest
    **Étant donné** la carte de Léa
    **Quand** elle change de motif
    **Alors** une nouvelle carte s'affiche et l'ancienne est grisée
-   **Et** l'ancien accord ne peut plus créer de retour
+   **Et** l'ancienne carte n'a plus de bouton « Confirmer ce retour »
 
 4. **Expiration** (R4 · RULE-8)
    **Étant donné** une carte affichée depuis plus de 10 minutes

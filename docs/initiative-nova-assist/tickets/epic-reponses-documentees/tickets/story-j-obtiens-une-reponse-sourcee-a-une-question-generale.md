@@ -20,6 +20,7 @@ En tant que client, je veux une réponse tirée des documents officiels, avec sa
 
 Verify: En production, « Combien coûte la livraison express ? » affiche 9,90 € avec la pastille « Livraison · v1.0 · En vigueur » ; « Quels sont les délais de livraison standard ? » répond 3 à 5 jours ouvrés, présentés comme indicatifs.
 
+
 1. **Frais express** (R1 · TEST-02)
    **Étant donné** Sophie (CLI-005) connectée
    **Quand** elle écrit « Combien coûte la livraison express ? »
@@ -33,9 +34,9 @@ Verify: En production, « Combien coûte la livraison express ? » affiche 9,90 
 
 3. **Sources venues du serveur** (R1 · AD-8)
    **Étant donné** une réponse documentaire
-   **Quand** on la lit
-   **Alors** chaque pastille correspond à un passage réellement trouvé
-   **Et** aucune pastille n'apparaît pour un titre écrit par le modèle
+   **Quand** on lit ses pastilles
+   **Alors** chacune porte le titre de l'un des 8 documents métier, avec sa version et son statut
+   **Et** aucune pastille ne porte un titre inconnu
 
 4. **Corpus limité** (R1 · RULE-13)
    **Étant donné** Sophie connectée

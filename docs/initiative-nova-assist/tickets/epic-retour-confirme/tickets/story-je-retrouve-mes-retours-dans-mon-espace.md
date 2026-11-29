@@ -20,6 +20,7 @@ En tant que client, je veux voir mes retours dans Mon espace afin de vérifier q
 
 Verify: Après une confirmation, Mon espace › Mes retours montre le retour en tête, « Soumis », mis en évidence ; un récapitulatif non confirmé n'y ajoute rien ; sans retour, « Vous n'avez aucun retour en cours. »
 
+
 1. **Retour en tête** (R3)
    **Étant donné** un retour qui vient d'être confirmé
    **Quand** Léa ouvre Mon espace › Mes retours (ou « Voir dans Mon espace »)
@@ -37,10 +38,10 @@ Verify: Après une confirmation, Mon espace › Mes retours montre le retour en 
    **Alors** il voit « Vous n'avez aucun retour en cours. Pour en demander un, écrivez à l'assistant. » et un lien vers la Conversation
 
 4. **Isolation et erreur** (R3)
-   **Étant donné** un retour de Léa, puis une lecture qui échoue
-   **Quand** Karim ouvre Mes retours
-   **Alors** le retour de Léa n'apparaît pas
-   **Et** en cas d'échec : « Impossible de charger vos retours pour le moment. » et « Réessayer »
+   **Étant donné** un retour de Léa, puis le réseau coupé (mode hors ligne des outils du navigateur)
+   **Quand** Karim ouvre Mes retours, puis Léa clique « Actualiser »
+   **Alors** le retour de Léa n'apparaît pas chez Karim
+   **Et** hors ligne : « Impossible de charger vos retours pour le moment. » et « Réessayer »
 
 ## Boundaries
 

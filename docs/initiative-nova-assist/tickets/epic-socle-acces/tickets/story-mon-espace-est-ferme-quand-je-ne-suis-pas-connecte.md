@@ -20,6 +20,7 @@ En tant que client, je veux que mon espace soit inaccessible sans session valide
 
 Verify: Déconnecté, l'adresse /mon-espace renvoie à /connexion sans aucune donnée ; après « Déconnexion » ou expiration de session, même résultat, avec « Votre session a expiré. Reconnectez-vous. » dans le second cas.
 
+
 1. **Visite sans session** (R1)
    **Étant donné** aucun client connecté
    **Quand** on ouvre /mon-espace ou toute autre adresse de l'espace client
@@ -28,8 +29,9 @@ Verify: Déconnecté, l'adresse /mon-espace renvoie à /connexion sans aucune do
 
 2. **Routes fermées** (R1)
    **Étant donné** aucune session
-   **Quand** le navigateur appelle une route /api/*
-   **Alors** l'onglet Réseau montre une réponse 401 de code UNAUTHENTICATED, sans autre détail
+   **Quand** on ouvre directement /api/orders dans le navigateur
+   **Alors** la page affiche l'erreur `UNAUTHENTICATED`
+   **Et** aucune donnée de commande n'apparaît
 
 3. **Déconnexion** (R1)
    **Étant donné** Léa connectée

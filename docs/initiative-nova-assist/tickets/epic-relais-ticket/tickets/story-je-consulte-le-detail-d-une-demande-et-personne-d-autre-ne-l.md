@@ -20,6 +20,7 @@ En tant que client, je veux ouvrir le détail d'une de mes demandes et être sû
 
 Verify: Léa ouvre son ticket et voit référence, « Ouvert », catégorie, commande, résumé, date, sans promesse de délai ; connecté comme CLI-002, son adresse affiche « Ticket introuvable. », comme TIC-999999.
 
+
 1. **Détail du ticket** (R2)
    **Étant donné** Léa dans Mes tickets
    **Quand** elle clique son ticket
@@ -33,13 +34,13 @@ Verify: Léa ouvre son ticket et voit référence, « Ouvert », catégorie, com
    **Et** le ticket n'apparaît pas dans sa liste
 
 3. **Réponse du serveur identique** (R2)
-   **Étant donné** les deux mêmes adresses
-   **Quand** on regarde l'onglet Réseau
-   **Alors** les deux réponses sont 404 `TICKET_NOT_FOUND` avec le même corps
+   **Étant donné** Léa connectée
+   **Quand** elle ouvre directement dans le navigateur /api/tickets/<référence d'un ticket de CLI-002> puis /api/tickets/TIC-999999
+   **Alors** les deux pages affichent la même erreur `TICKET_NOT_FOUND`, sans aucun contenu de ticket
 
 4. **Panne** (R2)
-   **Étant donné** une lecture qui échoue
-   **Quand** Léa ouvre son ticket
+   **Étant donné** le détail d'un ticket affiché, puis le réseau coupé (mode hors ligne des outils du navigateur)
+   **Quand** Léa recharge le détail depuis Mes tickets
    **Alors** « Impossible d'afficher ce ticket pour le moment. » et « Réessayer » s'affichent
 
 ## Boundaries

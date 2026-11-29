@@ -20,6 +20,7 @@ En tant que client, je veux rouvrir une conversation passée ou en commencer une
 
 Verify: Léa voit ses conversations de la plus récente à la plus ancienne, en rouvre une et lit ses messages dans l'ordre ; connectée comme Karim, aucune n'apparaît ; l'adresse d'une conversation de Léa affiche « Conversation introuvable. »
 
+
 1. **Liste des conversations** (R1)
    **Étant donné** Léa avec plusieurs conversations
    **Quand** elle ouvre la Conversation
@@ -45,10 +46,10 @@ Verify: Léa voit ses conversations de la plus récente à la plus ancienne, en 
    **Et** l'adresse affiche « Conversation introuvable. » et un lien vers une nouvelle conversation
 
 5. **Vide et erreur** (R1)
-   **Étant donné** un client sans conversation, puis une liste qui ne se charge pas
-   **Quand** il ouvre la Conversation
-   **Alors** il voit « Aucune conversation pour l'instant. » et « Nouvelle conversation »
-   **Et** en cas d'échec : « Impossible de charger vos conversations. » et « Réessayer », la conversation en cours restant utilisable
+   **Étant donné** un client sans conversation, puis le réseau coupé (mode hors ligne des outils du navigateur)
+   **Quand** il ouvre la Conversation, puis clique « Actualiser » la liste
+   **Alors** il voit d'abord « Aucune conversation pour l'instant. » et « Nouvelle conversation »
+   **Et** hors ligne : « Impossible de charger vos conversations. » et « Réessayer », la conversation en cours restant affichée
 
 6. **Selon la largeur d'écran** (R1)
    **Étant donné** la Conversation

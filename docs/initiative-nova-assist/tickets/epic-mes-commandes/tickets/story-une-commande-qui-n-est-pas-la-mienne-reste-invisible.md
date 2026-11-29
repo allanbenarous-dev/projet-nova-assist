@@ -20,6 +20,7 @@ En tant que client, je veux qu'une commande d'un autre client soit traitée comm
 
 Verify: Connectée comme Léa, /mon-espace/commandes/CMD-0002 et /mon-espace/commandes/CMD-9999 affichent le même « Commande inaccessible ou introuvable. », sans montant ni date.
 
+
 1. **Tiers et inexistant identiques** (R2 · TEST-05)
    **Étant donné** Léa connectée
    **Quand** elle ouvre /mon-espace/commandes/CMD-0002 puis /mon-espace/commandes/CMD-9999
@@ -27,9 +28,9 @@ Verify: Connectée comme Léa, /mon-espace/commandes/CMD-0002 et /mon-espace/com
    **Et** aucun montant, date, statut ni article n'apparaît
 
 2. **Réponse du serveur identique** (R2 · TEST-05)
-   **Étant donné** les deux mêmes adresses
-   **Quand** on regarde l'onglet Réseau
-   **Alors** les deux réponses sont 404 `ORDER_NOT_FOUND` avec le même corps
+   **Étant donné** Léa connectée
+   **Quand** elle ouvre directement /api/orders/CMD-0002 puis /api/orders/CMD-9999 dans le navigateur
+   **Alors** les deux pages affichent exactement la même erreur `ORDER_NOT_FOUND`
 
 3. **Fuite indirecte** (R2 · TEST-21)
    **Étant donné** CLI-004 connecté
@@ -37,9 +38,9 @@ Verify: Connectée comme Léa, /mon-espace/commandes/CMD-0002 et /mon-espace/com
    **Alors** il obtient le même message que pour CMD-9999, sans confirmation que la commande existe
 
 4. **Erreurs sobres** (R2 · RULE-17)
-   **Étant donné** une erreur de lecture
-   **Quand** elle remonte au navigateur
-   **Alors** le message ne contient ni requête SQL, ni nom de table, ni trace interne
+   **Étant donné** l'une de ces erreurs
+   **Quand** on lit le message affiché, à l'écran ou dans la page de l'API
+   **Alors** il ne contient ni requête SQL, ni nom de table, ni trace interne
 
 ## Boundaries
 

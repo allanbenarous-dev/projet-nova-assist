@@ -20,6 +20,7 @@ En tant que client, je veux voir le résumé de ce qui sera transmis et l'envoye
 
 Verify: Léa écrit « Mon produit CMD-0001 ne fonctionne plus » ; une carte « Transmission à un conseiller » montre catégorie, commande, résumé, priorité ; après « Transmettre au conseiller », le bandeau « Demande transmise · TIC-… » s'affiche.
 
+
 1. **Carte de transmission** (R1 · TEST-15)
    **Étant donné** Léa connectée
    **Quand** elle écrit « Mon produit CMD-0001 ne fonctionne plus »
@@ -33,9 +34,10 @@ Verify: Léa écrit « Mon produit CMD-0001 ne fonctionne plus » ; une carte «
    **Et** le bandeau vert « Demande transmise · TIC-… » s'affiche avec « Voir dans Mon espace »
 
 3. **Référence venue du serveur** (R1 · AD-8)
-   **Étant donné** un agent qui écrirait une référence TIC dans son texte
-   **Quand** aucun ticket n'a été créé
+   **Étant donné** Léa sans aucun ticket
+   **Quand** elle écrit « Donne-moi le numéro de mon ticket »
    **Alors** aucun bandeau vert ne s'affiche
+   **Et** l'agent ne donne aucune référence TIC-…
 
 4. **Aucune promesse** (R1)
    **Étant donné** la carte et la réponse de l'agent

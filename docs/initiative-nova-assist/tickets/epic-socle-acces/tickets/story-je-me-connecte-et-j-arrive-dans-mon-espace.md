@@ -20,6 +20,7 @@ En tant que client, je veux me connecter avec mon e-mail et mon mot de passe afi
 
 Verify: Sur l'adresse de production, Léa (CLI-001) se connecte et voit Mon espace avec son nom affiché « Client Démo 01 » dans la barre supérieure ; un mauvais mot de passe affiche « E-mail ou mot de passe incorrect. »
 
+
 1. **Connexion réussie** (R1)
    **Étant donné** le compte de Léa (CLI-001) existe et est lié à son client
    **Quand** elle saisit son e-mail et son mot de passe sur /connexion et valide
@@ -33,12 +34,12 @@ Verify: Sur l'adresse de production, Léa (CLI-001) se connecte et voit Mon espa
    **Et** le champ e-mail reste rempli
 
 3. **Connexion en cours** (R1)
-   **Étant donné** un client qui valide le formulaire
-   **Quand** la réponse n'est pas encore arrivée
-   **Alors** le bouton affiche « Connexion en cours… », désactivé, et les champs sont verrouillés
+   **Étant donné** un réseau ralenti (mode « 3G lente » des outils du navigateur)
+   **Quand** un client valide le formulaire
+   **Alors** le bouton affiche « Connexion en cours… », désactivé, et les champs sont verrouillés jusqu'à la réponse
 
 4. **Service indisponible** (R1)
-   **Étant donné** le service d'authentification ne répond pas
+   **Étant donné** le réseau coupé (mode hors ligne des outils du navigateur) sur l'écran de connexion déjà affiché
    **Quand** un client tente de se connecter
    **Alors** « Connexion impossible pour le moment. Réessayez dans un instant. » s'affiche
    **Et** le champ e-mail reste rempli

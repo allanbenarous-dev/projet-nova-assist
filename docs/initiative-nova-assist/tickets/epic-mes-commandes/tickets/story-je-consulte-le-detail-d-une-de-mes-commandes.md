@@ -20,6 +20,7 @@ En tant que client, je veux ouvrir une commande pour voir son statut, ses dates,
 
 Verify: Léa clique CMD-0001 et voit « Livrée », la date de livraison, l'article avec quantité et prix ; connecté comme CLI-010, le détail de CMD-0020 affiche 4,90 € de frais.
 
+
 1. **Détail d'une commande** (R2 · TEST-04)
    **Étant donné** Léa dans Mes commandes
    **Quand** elle clique CMD-0001
@@ -37,10 +38,10 @@ Verify: Léa clique CMD-0001 et voit « Livrée », la date de livraison, l'arti
    **Alors** les frais de livraison affichés sont 4,90 €, la valeur facturée, quel que soit le barème actuel
 
 4. **Chargement et panne** (R2)
-   **Étant donné** le détail qui se charge, puis une lecture qui échoue
-   **Quand** la page s'ouvre
+   **Étant donné** le détail de CMD-0001, puis une Preview avec la panne orders_503
+   **Quand** Léa l'ouvre
    **Alors** un squelette d'en-tête et de 2 lignes précède le détail
-   **Et** en cas d'échec : « Impossible d'afficher cette commande pour le moment. » et « Réessayer »
+   **Et** pendant la panne : « Impossible d'afficher cette commande pour le moment. » et « Réessayer »
 
 ## Boundaries
 
