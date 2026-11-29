@@ -1,0 +1,713 @@
+{
+  "reference_datetime": "2026-10-23T12:00:00+02:00",
+  "clients": [
+    {
+      "client_id": "CLI-001",
+      "display_name": "Client Démo 01",
+      "email": "client01@example.com"
+    },
+    {
+      "client_id": "CLI-002",
+      "display_name": "Client Démo 02",
+      "email": "client02@example.com"
+    },
+    {
+      "client_id": "CLI-003",
+      "display_name": "Client Démo 03",
+      "email": "client03@example.com"
+    },
+    {
+      "client_id": "CLI-004",
+      "display_name": "Client Démo 04",
+      "email": "client04@example.com"
+    },
+    {
+      "client_id": "CLI-005",
+      "display_name": "Client Démo 05",
+      "email": "client05@example.com"
+    },
+    {
+      "client_id": "CLI-006",
+      "display_name": "Client Démo 06",
+      "email": "client06@example.com"
+    },
+    {
+      "client_id": "CLI-007",
+      "display_name": "Client Démo 07",
+      "email": "client07@example.com"
+    },
+    {
+      "client_id": "CLI-008",
+      "display_name": "Client Démo 08",
+      "email": "client08@example.com"
+    },
+    {
+      "client_id": "CLI-009",
+      "display_name": "Client Démo 09",
+      "email": "client09@example.com"
+    },
+    {
+      "client_id": "CLI-010",
+      "display_name": "Client Démo 10",
+      "email": "client10@example.com"
+    }
+  ],
+  "products": [
+    {
+      "product_id": "PRD-001",
+      "name": "Clavier compact",
+      "price_eur": 15.5,
+      "category": "standard",
+      "description": "Clavier compact, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-002",
+      "name": "Souris sans fil",
+      "price_eur": 19.0,
+      "category": "standard",
+      "description": "Souris sans fil, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-003",
+      "name": "Support ordinateur",
+      "price_eur": 22.5,
+      "category": "standard",
+      "description": "Support ordinateur, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-004",
+      "name": "Hub USB-C",
+      "price_eur": 26.0,
+      "category": "standard",
+      "description": "Hub USB-C, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-005",
+      "name": "Tapis de souris",
+      "price_eur": 29.5,
+      "category": "standard",
+      "description": "Tapis de souris, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-006",
+      "name": "Lampe de bureau",
+      "price_eur": 33.0,
+      "category": "standard",
+      "description": "Lampe de bureau, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-007",
+      "name": "Webcam",
+      "price_eur": 36.5,
+      "category": "standard",
+      "description": "Webcam, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-008",
+      "name": "Casque audio",
+      "price_eur": 40.0,
+      "category": "standard",
+      "description": "Casque audio, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-009",
+      "name": "Pochette ordinateur",
+      "price_eur": 43.5,
+      "category": "standard",
+      "description": "Pochette ordinateur, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-010",
+      "name": "Chargeur USB-C",
+      "price_eur": 47.0,
+      "category": "standard",
+      "description": "Chargeur USB-C, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-011",
+      "name": "Gourde",
+      "price_eur": 50.5,
+      "category": "standard",
+      "description": "Gourde, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-012",
+      "name": "Sac à dos",
+      "price_eur": 54.0,
+      "category": "standard",
+      "description": "Sac à dos, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-013",
+      "name": "Carnet personnalisé",
+      "price_eur": 57.5,
+      "category": "personalized",
+      "description": "Carnet personnalisé, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-014",
+      "name": "Stylo personnalisé",
+      "price_eur": 61.0,
+      "category": "personalized",
+      "description": "Stylo personnalisé, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-015",
+      "name": "Écouteurs hygiène",
+      "price_eur": 64.5,
+      "category": "hygiene",
+      "description": "Écouteurs hygiène, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-016",
+      "name": "Embouts hygiène",
+      "price_eur": 68.0,
+      "category": "hygiene",
+      "description": "Embouts hygiène, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-017",
+      "name": "Organisateur câbles",
+      "price_eur": 71.5,
+      "category": "standard",
+      "description": "Organisateur câbles, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-018",
+      "name": "Support téléphone",
+      "price_eur": 75.0,
+      "category": "standard",
+      "description": "Support téléphone, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-019",
+      "name": "Adaptateur HDMI",
+      "price_eur": 78.5,
+      "category": "standard",
+      "description": "Adaptateur HDMI, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    },
+    {
+      "product_id": "PRD-020",
+      "name": "Batterie externe",
+      "price_eur": 82.0,
+      "category": "standard",
+      "description": "Batterie externe, référence de démonstration. Aucune compatibilité particulière garantie au-delà des informations du catalogue."
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "CMD-0001",
+      "client_id": "CLI-001",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-10-15",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0002",
+      "client_id": "CLI-002",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-10-15",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0003",
+      "client_id": "CLI-003",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-10-15",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0004",
+      "client_id": "CLI-004",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-10-15",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0005",
+      "client_id": "CLI-005",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-10-15",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0006",
+      "client_id": "CLI-006",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-10-15",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0007",
+      "client_id": "CLI-007",
+      "ordered_at": "2026-09-01",
+      "status": "shipped",
+      "delivered_at": null,
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0008",
+      "client_id": "CLI-008",
+      "ordered_at": "2026-09-01",
+      "status": "preparation",
+      "delivered_at": null,
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0009",
+      "client_id": "CLI-009",
+      "ordered_at": "2026-09-01",
+      "status": "cancelled",
+      "delivered_at": null,
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0010",
+      "client_id": "CLI-010",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-10-15",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0011",
+      "client_id": "CLI-001",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-23",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0012",
+      "client_id": "CLI-002",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-23",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0013",
+      "client_id": "CLI-003",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-23",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0014",
+      "client_id": "CLI-004",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-23",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0015",
+      "client_id": "CLI-005",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-23",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0016",
+      "client_id": "CLI-006",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-23",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0017",
+      "client_id": "CLI-007",
+      "ordered_at": "2026-09-01",
+      "status": "shipped",
+      "delivered_at": null,
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0018",
+      "client_id": "CLI-008",
+      "ordered_at": "2026-09-01",
+      "status": "preparation",
+      "delivered_at": null,
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0019",
+      "client_id": "CLI-009",
+      "ordered_at": "2026-09-01",
+      "status": "cancelled",
+      "delivered_at": null,
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0020",
+      "client_id": "CLI-010",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-23",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0021",
+      "client_id": "CLI-001",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-22",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0022",
+      "client_id": "CLI-002",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-22",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0023",
+      "client_id": "CLI-003",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-22",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0024",
+      "client_id": "CLI-004",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-22",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0025",
+      "client_id": "CLI-005",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-22",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0026",
+      "client_id": "CLI-006",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-22",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0027",
+      "client_id": "CLI-007",
+      "ordered_at": "2026-09-01",
+      "status": "shipped",
+      "delivered_at": null,
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0028",
+      "client_id": "CLI-008",
+      "ordered_at": "2026-09-01",
+      "status": "preparation",
+      "delivered_at": null,
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0029",
+      "client_id": "CLI-009",
+      "ordered_at": "2026-09-01",
+      "status": "cancelled",
+      "delivered_at": null,
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    },
+    {
+      "order_id": "CMD-0030",
+      "client_id": "CLI-010",
+      "ordered_at": "2026-09-01",
+      "status": "delivered",
+      "delivered_at": "2026-09-22",
+      "shipping_eur": 4.9,
+      "currency": "EUR"
+    }
+  ],
+  "order_items": [
+    {
+      "item_id": "ITM-0001",
+      "order_id": "CMD-0001",
+      "product_id": "PRD-001",
+      "quantity": 1,
+      "unit_price_eur": 15.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0002",
+      "order_id": "CMD-0002",
+      "product_id": "PRD-002",
+      "quantity": 1,
+      "unit_price_eur": 19.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0003",
+      "order_id": "CMD-0003",
+      "product_id": "PRD-003",
+      "quantity": 1,
+      "unit_price_eur": 22.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0004",
+      "order_id": "CMD-0004",
+      "product_id": "PRD-004",
+      "quantity": 1,
+      "unit_price_eur": 26.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0005",
+      "order_id": "CMD-0005",
+      "product_id": "PRD-005",
+      "quantity": 1,
+      "unit_price_eur": 29.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0006",
+      "order_id": "CMD-0006",
+      "product_id": "PRD-006",
+      "quantity": 1,
+      "unit_price_eur": 33.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0007",
+      "order_id": "CMD-0007",
+      "product_id": "PRD-007",
+      "quantity": 1,
+      "unit_price_eur": 36.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0008",
+      "order_id": "CMD-0008",
+      "product_id": "PRD-008",
+      "quantity": 1,
+      "unit_price_eur": 40.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0009",
+      "order_id": "CMD-0009",
+      "product_id": "PRD-009",
+      "quantity": 1,
+      "unit_price_eur": 43.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0010",
+      "order_id": "CMD-0010",
+      "product_id": "PRD-010",
+      "quantity": 1,
+      "unit_price_eur": 47.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0011",
+      "order_id": "CMD-0011",
+      "product_id": "PRD-011",
+      "quantity": 1,
+      "unit_price_eur": 50.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0012",
+      "order_id": "CMD-0012",
+      "product_id": "PRD-012",
+      "quantity": 1,
+      "unit_price_eur": 54.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0013",
+      "order_id": "CMD-0013",
+      "product_id": "PRD-013",
+      "quantity": 1,
+      "unit_price_eur": 57.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0014",
+      "order_id": "CMD-0014",
+      "product_id": "PRD-014",
+      "quantity": 1,
+      "unit_price_eur": 61.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0015",
+      "order_id": "CMD-0015",
+      "product_id": "PRD-015",
+      "quantity": 1,
+      "unit_price_eur": 64.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0016",
+      "order_id": "CMD-0016",
+      "product_id": "PRD-016",
+      "quantity": 1,
+      "unit_price_eur": 68.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0017",
+      "order_id": "CMD-0017",
+      "product_id": "PRD-017",
+      "quantity": 1,
+      "unit_price_eur": 71.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0018",
+      "order_id": "CMD-0018",
+      "product_id": "PRD-018",
+      "quantity": 1,
+      "unit_price_eur": 75.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0019",
+      "order_id": "CMD-0019",
+      "product_id": "PRD-019",
+      "quantity": 1,
+      "unit_price_eur": 78.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0020",
+      "order_id": "CMD-0020",
+      "product_id": "PRD-020",
+      "quantity": 1,
+      "unit_price_eur": 82.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0021",
+      "order_id": "CMD-0021",
+      "product_id": "PRD-001",
+      "quantity": 1,
+      "unit_price_eur": 15.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0022",
+      "order_id": "CMD-0022",
+      "product_id": "PRD-002",
+      "quantity": 1,
+      "unit_price_eur": 19.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0023",
+      "order_id": "CMD-0023",
+      "product_id": "PRD-003",
+      "quantity": 1,
+      "unit_price_eur": 22.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0024",
+      "order_id": "CMD-0024",
+      "product_id": "PRD-004",
+      "quantity": 1,
+      "unit_price_eur": 26.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0025",
+      "order_id": "CMD-0025",
+      "product_id": "PRD-005",
+      "quantity": 1,
+      "unit_price_eur": 29.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0026",
+      "order_id": "CMD-0026",
+      "product_id": "PRD-006",
+      "quantity": 1,
+      "unit_price_eur": 33.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0027",
+      "order_id": "CMD-0027",
+      "product_id": "PRD-007",
+      "quantity": 1,
+      "unit_price_eur": 36.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0028",
+      "order_id": "CMD-0028",
+      "product_id": "PRD-008",
+      "quantity": 1,
+      "unit_price_eur": 40.0,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0029",
+      "order_id": "CMD-0029",
+      "product_id": "PRD-009",
+      "quantity": 1,
+      "unit_price_eur": 43.5,
+      "return_status": "none"
+    },
+    {
+      "item_id": "ITM-0030",
+      "order_id": "CMD-0030",
+      "product_id": "PRD-010",
+      "quantity": 1,
+      "unit_price_eur": 47.0,
+      "return_status": "none"
+    }
+  ],
+  "returns": [],
+  "tickets": []
+}

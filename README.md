@@ -2,7 +2,7 @@
 
 Projet Next.js avec App Router, TypeScript, Tailwind CSS et ESLint.
 
-Depuis la racine du kit, utilisez le Node.js installé localement sur ce Mac.
+Depuis le dossier parent `Kit-Autonome-NOVA-ASSIST`, utilisez le Node.js installé localement sur ce Mac.
 
 ```sh
 export PATH="$PWD/.runtime/bin:$PATH"
@@ -17,6 +17,18 @@ Sur une autre machine, utilisez Node.js 24 et lancez `npm ci` depuis le dossier 
 - `npm run lint` vérifie le code.
 - `npm run build` compile le projet pour la production.
 - `npm start` lance la version de production après compilation.
+
+## Kit du challenge
+
+Le cahier des charges et les ressources du challenge se trouvent dans `kit/` :
+
+- `kit/LIRE-EN-PREMIER.md`, `kit/Challenge-NOVA-ASSIST.md` : besoin et livrables ;
+- `kit/Guide-demarrage.md`, `kit/Architecture-et-donnees.md`, `kit/Outils-a-developper.md` : choix techniques ;
+- `kit/Documents/` : corpus métier à indexer dans le RAG (l’archive v1 n’est pas une règle actuelle) ;
+- `kit/Donnees/` : fixtures à importer (CSV **ou** JSON, pas les deux) ;
+- `kit/Autoevaluation/` : 30 tests et grille, **à ne pas indexer**.
+
+Le dossier `.runtime/` (Node.js et Python locaux) reste dans le dossier parent, hors du dépôt.
 
 ## BMAD dans Codex
 
@@ -34,7 +46,7 @@ Ouvrez `nova-assist` comme dossier de projet dans Claude Code et tapez `/bmad`
 (ou `/bmad status`). Les autres skills s’appellent de la même façon,
 par exemple `/bmad-agent-dev`.
 
-Depuis un terminal ouvert à la racine du kit, activez les outils locaux
+Depuis un terminal ouvert dans le dossier parent `Kit-Autonome-NOVA-ASSIST`, activez les outils locaux
 avant d’exécuter les assistants Python de BMAD.
 
 ```sh
