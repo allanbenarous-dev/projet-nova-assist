@@ -2,7 +2,7 @@
 -- NOVA ASSIST — Migration 01 : schéma, pgvector et sécurité par ligne (RLS)
 -- -----------------------------------------------------------------------------
 -- Sources : kit/Architecture-et-donnees.md, kit/Outils-a-developper.md,
---           docs/prd-nova-assist/prd-nova-assist.md (RULE-1 à RULE-19).
+--           prd/prd-nova-assist.md (RULE-1 à RULE-19).
 --
 -- À exécuter dans l'éditeur SQL de Supabase. Le script est RELANÇABLE :
 -- chaque objet est créé « s'il n'existe pas » ou remplacé, et l'ensemble

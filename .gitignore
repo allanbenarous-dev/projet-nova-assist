@@ -22,7 +22,20 @@
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
+*.log
+
+# Éditeurs (réglages personnels)
+.vscode/
+.idea/
+
+# Claude Code : réglages et permissions propres au poste (les skills restent suivis)
+.claude/settings.local.json
+
+# Supabase CLI : état local (projet lié, cache)
+/supabase/.temp/
+/supabase/.branches/
 
 # debug
 npm-debug.log*
@@ -40,3 +53,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Copie de test des documents (story 5.4) et son SQL généré
+/kit/Documents-test/
+/supabase/tests/
+
+# Cache Python des scripts d'outillage
+__pycache__/
+
+# Exports de la base (docs/SAUVEGARDE.md) : données personnelles, jamais dans Git
+nova-sauvegarde-*/
+*.dump

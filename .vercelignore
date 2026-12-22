@@ -1,0 +1,27 @@
+# Fichiers exclus d'un déploiement envoyé depuis le poste (vercel deploy).
+# Aucun fichier d'environnement ne doit partir : les variables se saisissent
+# dans Vercel (docs/DEPLOIEMENT_VERCEL.md, section 1).
+.env*
+!.env.example
+
+# Dépendances et compilations locales : Vercel les refait
+node_modules
+.next
+out
+build
+*.tsbuildinfo
+next-env.d.ts
+
+# Outils et documents de travail, inutiles au site
+.git
+.vercel
+.agents
+.claude
+_bmad
+_bmad-output
+__pycache__
+coverage
+kit/Documents-test
+supabase/tests
+*.pem
+.DS_Store
