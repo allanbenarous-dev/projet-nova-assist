@@ -295,6 +295,8 @@ Détails :
   [`docs/DEPLOIEMENT_VERCEL.md`](docs/DEPLOIEMENT_VERCEL.md).
 - Liste de contrôle sécurité : [`docs/MISE_EN_PRODUCTION.md`](docs/MISE_EN_PRODUCTION.md).
 - Sauvegarde et restauration de la base : [`docs/SAUVEGARDE.md`](docs/SAUVEGARDE.md).
+- Consignes d'exploitation (erreurs, coûts, protection et suppression des
+  données, restauration, retour arrière) : [`docs/EXPLOITATION.md`](docs/EXPLOITATION.md).
 
 ## 9. Bot Telegram
 
