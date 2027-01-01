@@ -50,7 +50,7 @@ const RECHERCHE_INDISPONIBLE: ErreurApi = {
 
 const BUDGET: ErreurApi = {
   code: "BUDGET_EXCEEDED",
-  message: "J'ai atteint ma limite pour cette demande.",
+  message: "J'ai atteint ma limite pour cette demande. Un conseiller peut prendre le relais.",
   retryable: false,
 };
 
@@ -415,7 +415,10 @@ export async function POST(request: Request) {
           errorCode: erreur.code,
           durationMs: Date.now() - debut,
         });
-        emettre({ type: "error", error: erreur, ...(panneRecherche ? { relais: true } : {}) });
+        // Panne de recherche ou budget atteint : l'alerte propose un conseiller
+        // (FR-5, TEST-28 ; FR-18).
+        const relais = panneRecherche || e instanceof BudgetDepasse;
+        emettre({ type: "error", error: erreur, ...(relais ? { relais: true } : {}) });
       } finally {
         try {
           controleur.close();

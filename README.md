@@ -350,7 +350,7 @@ retour sur CMD-0001), dans l'éditeur SQL de Supabase :
    `02-Donnees.sql` : il remet les 30 commandes et les produits aux valeurs
    du kit.
 
-Pour d'autres clients, changez la liste `CLI-001`, `CLI-002` en tête du script.
+Pour d'autres clients, remplacez partout `('CLI-001', 'CLI-002')` dans le script.
 Pour repartir de zéro sur toute la base, créez un nouveau projet Supabase et
 rejouez les migrations de la section 4.
 

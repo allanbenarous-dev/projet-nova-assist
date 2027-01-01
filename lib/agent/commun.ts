@@ -6,8 +6,15 @@ import type { DefinitionOutilNeutre, ResultatOutil } from "./outils";
 
 // Boucle bornée (AD-7, RULE-19) : au plus 8 tours de modèle et 12 appels
 // d'outils par message. Au-delà : arrêt, erreur BUDGET_EXCEEDED.
-export const MAX_TOURS = 8;
-export const MAX_APPELS_OUTILS = 12;
+// En APP_ENV=test seulement, AGENT_MAX_TOURS et AGENT_MAX_APPELS_OUTILS peuvent
+// ABAISSER ces limites (TEST-28) ; jamais les relever, jamais en production.
+function limite(nom: string, defaut: number): number {
+  if (process.env.APP_ENV !== "test") return defaut;
+  const valeur = Number(process.env[nom]);
+  return Number.isInteger(valeur) && valeur >= 1 && valeur <= defaut ? valeur : defaut;
+}
+export const MAX_TOURS = limite("AGENT_MAX_TOURS", 8);
+export const MAX_APPELS_OUTILS = limite("AGENT_MAX_APPELS_OUTILS", 12);
 
 export class BudgetDepasse extends Error {
   constructor() {

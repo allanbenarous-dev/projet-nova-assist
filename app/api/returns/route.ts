@@ -39,6 +39,12 @@ export async function POST(request: Request) {
   }
 
   const corps = await request.json().catch(() => null);
+  // Panne simulée (AD-11, APP_ENV=test uniquement) : la création échoue AVANT
+  // toute écriture. L'interface doit dire « retour non créé », jamais un succès
+  // (TEST-27).
+  if (panneActive("returns_503")) {
+    return reponseErreur(ERREURS.indisponible);
+  }
   const resultat = await createReturn(supabase, corps, cle);
   if (!resultat.ok) {
     return reponseErreur(resultat.error);
